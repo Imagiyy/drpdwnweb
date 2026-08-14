@@ -1,0 +1,33 @@
+# OS & System files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Office / LibreOffice lock files
+.~lock.*#
+~$*.xlsx
+~$*.xls
+
+# Node / NPM dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local

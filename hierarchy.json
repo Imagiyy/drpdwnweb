@@ -1,0 +1,812 @@
+{
+  "Procurment and Input": {
+    "Defects , lapses and irregularities found in local sales milk account of society.": [
+      {
+        "sno": 1,
+        "english": "The sale of sample milk should be increased in proportion to local sales"
+      },
+      {
+        "sno": 2,
+        "english": "Local sales are  above 10% of Total purchase"
+      },
+      {
+        "sno": 3,
+        "english": "Board approval not obtained for local sale rate"
+      },
+      {
+        "sno": 4,
+        "english": "Local sales  amount not  remitted to society account"
+      },
+      {
+        "sno": 5,
+        "english": "non remittance  and undue delay  in remittance of local sales  in bank immediately."
+      },
+      {
+        "sno": 6,
+        "english": "Local milk sales register not maintained"
+      },
+      {
+        "sno": 7,
+        "english": "non remittance of milk sales amount to society by vendor"
+      }
+    ],
+    "Defects and irregularities found in milk testing and subsequent payments": [
+      {
+        "sno": 8,
+        "english": "Stock deficit -Milk \""
+      },
+      {
+        "sno": 9,
+        "english": "invoice details not in full shape from sending point"
+      },
+      {
+        "sno": 10,
+        "english": "Deficit/Excess payment to members."
+      },
+      {
+        "sno": 11,
+        "english": "purchase rates difference as per price chart issued by Commissioner."
+      },
+      {
+        "sno": 12,
+        "english": "Sales milk rate less than purchase milk rate difference in payment exceeding price chart – substandard quantity milk accepted."
+      },
+      {
+        "sno": 13,
+        "english": "payment for milk is not disbursed based on the quality of the milk"
+      },
+      {
+        "sno": 14,
+        "english": "Milk analyser not utilized."
+      },
+      {
+        "sno": 15,
+        "english": "Registers not maintained for the testing of milk procured from members."
+      }
+    ],
+    "Defects and irregularities found on daybook, cash and vouching process": [
+      {
+        "sno": 16,
+        "english": "Closing balance and Opeing balance Mismatch"
+      },
+      {
+        "sno": 17,
+        "english": "Omission of bank with draw in society day book"
+      },
+      {
+        "sno": 18,
+        "english": "Cash deficit/cash excess."
+      },
+      {
+        "sno": 19,
+        "english": "Voucher less payments"
+      },
+      {
+        "sno": 20,
+        "english": "retention of  daily cash balance exceeding permitted norms"
+      },
+      {
+        "sno": 21,
+        "english": "missing signs of secretary and president"
+      },
+      {
+        "sno": 22,
+        "english": "cash misappropriation."
+      },
+      {
+        "sno": 23,
+        "english": "Non-accounting of local milk sales."
+      },
+      {
+        "sno": 24,
+        "english": "Excess payments (transportcost) above prescribed limits."
+      },
+      {
+        "sno": 25,
+        "english": "Irregular payment of salaries/allowances."
+      },
+      {
+        "sno": 26,
+        "english": "Local sales amount not credited in society account."
+      },
+      {
+        "sno": 27,
+        "english": "Vendor dues not recovered."
+      },
+      {
+        "sno": 28,
+        "english": "advances drawn not recovered."
+      },
+      {
+        "sno": 29,
+        "english": "may point out improper maintenance of register like overwriting in registers."
+      },
+      {
+        "sno": 30,
+        "english": "Expenditure made without proper sanction"
+      },
+      {
+        "sno": 31,
+        "english": "Sales amount notremitted."
+      }
+    ],
+    "Defects and irregularities related to purchase/ sales/ auction of furnitures and fixtures.": [
+      {
+        "sno": 32,
+        "english": "Non producing stock for physical inventory inspection"
+      },
+      {
+        "sno": 33,
+        "english": "Abnormal Delay In Disposal Of Condemned Stock"
+      },
+      {
+        "sno": 34,
+        "english": "Corrections / Overwriting In Registers"
+      },
+      {
+        "sno": 35,
+        "english": "sale of damaged furnitures without following due procedures -  deficit, damaged assets, omission of assets in accounts."
+      },
+      {
+        "sno": 36,
+        "english": "voucher less purchase, improper receipts & sales vouchers  for sales of these assets / furnitures"
+      }
+    ],
+    "Defects and lapses found in general ledger entries": [
+      {
+        "sno": 37,
+        "english": "To verify  any receipt omissions in daybook"
+      },
+      {
+        "sno": 38,
+        "english": "Improper maintenance of general ledger."
+      },
+      {
+        "sno": 39,
+        "english": "non - approval of president  / secretry."
+      }
+    ],
+    "Defects and lapses found in passing and payment of t.a bills .": [
+      {
+        "sno": 40,
+        "english": "Missing entries in camp register and attendance register."
+      },
+      {
+        "sno": 41,
+        "english": "Claim and sanction in contradiction to dmpdd orders and government orders"
+      }
+    ],
+    "Defects and lapses found in service register entries": [
+      {
+        "sno": 42,
+        "english": "Irregular Promotions and Increment Sanction"
+      },
+      {
+        "sno": 43,
+        "english": "Leave-related discrepancies noted in the Service Register"
+      },
+      {
+        "sno": 44,
+        "english": "Irregular Transfer And Postings"
+      },
+      {
+        "sno": 45,
+        "english": "Undue Delay In Payment Of Terminal Benefits"
+      },
+      {
+        "sno": 46,
+        "english": "Errors in calculation of terminal benefits"
+      },
+      {
+        "sno": 47,
+        "english": "Leave sanction benefit not provided"
+      },
+      {
+        "sno": 48,
+        "english": "Non maintenance of Assests and liabilities details of employee"
+      },
+      {
+        "sno": 49,
+        "english": "Non- Communication Of Orders"
+      },
+      {
+        "sno": 50,
+        "english": "Non maintenance of Assests and liabilities details of employee."
+      },
+      {
+        "sno": 51,
+        "english": "Retirement and terminal benefits"
+      },
+      {
+        "sno": 52,
+        "english": "Wrong Pay fixation and promotions"
+      },
+      {
+        "sno": 53,
+        "english": "improper maintenance of service register and nonmaintanence of service register"
+      },
+      {
+        "sno": 54,
+        "english": "irregularities found in saction of increment, leave salary, promotions, pay fixation, terminal benefits."
+      },
+      {
+        "sno": 55,
+        "english": "cadre - strength violations."
+      },
+      {
+        "sno": 56,
+        "english": "irregular appointments."
+      },
+      {
+        "sno": 57,
+        "english": "Vacancies as per cadre strength"
+      },
+      {
+        "sno": 58,
+        "english": "Duties and responsibilities not fixed"
+      },
+      {
+        "sno": 59,
+        "english": "Non recovery of security deposit and fidelity guarantee"
+      }
+    ]
+  },
+  "Sales and marketting": {
+    "Defects and lapses found related to cheques issued.": [
+      {
+        "sno": 60,
+        "english": "Discrepancies found in Books and Bank Statement"
+      },
+      {
+        "sno": 61,
+        "english": "Discrepancies in Cheques issued"
+      },
+      {
+        "sno": 62,
+        "english": "Improper maintenance of cheque register."
+      },
+      {
+        "sno": 63,
+        "english": "Penalty imposed by bank and dishonour of cheques"
+      }
+    ],
+    "Defects found in accounting of milk sold to dcmpu": [
+      {
+        "sno": 64,
+        "english": "non obtaining confirmation"
+      },
+      {
+        "sno": 65,
+        "english": "difference between union sales-bank deposits"
+      },
+      {
+        "sno": 66,
+        "english": "verification of sundry debtors"
+      },
+      {
+        "sno": 67,
+        "english": "Omission of sales."
+      },
+      {
+        "sno": 68,
+        "english": "Difference between mpcs  sales as in day book & union purchase as in union bills."
+      },
+      {
+        "sno": 69,
+        "english": "Non submission of adjustment receipt for anna insurance members contributions and for sale of cattle feed, ai, by-product, fss to members"
+      },
+      {
+        "sno": 70,
+        "english": "sales amount of milk products, cattle feed & ai straws not remitted or not brought into day book."
+      },
+      {
+        "sno": 71,
+        "english": "stock deficits of cattle feed,  ai straws, products"
+      }
+    ],
+    "Defects found in accounts related to fixed assets": [
+      {
+        "sno": 72,
+        "english": "Non Maintenance / Updation Of Registers"
+      },
+      {
+        "sno": 73,
+        "english": "Discrepancies in  Land Register ,Titleship  and Encumbrance certificate"
+      },
+      {
+        "sno": 74,
+        "english": "discrepancies found in accounting in sale of assets"
+      },
+      {
+        "sno": 75,
+        "english": "Discrepancies found in depreciation of fixed assets"
+      },
+      {
+        "sno": 76,
+        "english": "Discrepancies found between asset register and Physical stock verification"
+      },
+      {
+        "sno": 77,
+        "english": "Discrepancies found in Purchase of fixed assets"
+      },
+      {
+        "sno": 78,
+        "english": "Notify differences in asset values between asset register & accounts."
+      },
+      {
+        "sno": 79,
+        "english": "Errors noticed in depreciation calculation  of fixed assets & depreciation on fixed asset sales."
+      },
+      {
+        "sno": 80,
+        "english": "Discrepancies found in purchase and sale of fixed assets"
+      },
+      {
+        "sno": 81,
+        "english": "Non maintenance of immovable property register"
+      }
+    ],
+    "Defects lapses / vioilations found related to govt shares subsidies and grants": [
+      {
+        "sno": 82,
+        "english": "Non maintanence of Government shares/  Subsidy register"
+      },
+      {
+        "sno": 83,
+        "english": "non maintainence of share certificate and non conversion of share suspense into shares"
+      },
+      {
+        "sno": 84,
+        "english": "Penal interest  & penalty paid"
+      },
+      {
+        "sno": 85,
+        "english": "Non -payment of interest on time for the loan borrowed from government."
+      },
+      {
+        "sno": 86,
+        "english": "Defect in accountiong for assets created from grants"
+      }
+    ],
+    "Defects, irregularities and act/rules violations found in investments/deposits made by societies.": [
+      {
+        "sno": 87,
+        "english": "Calculation of interest accrued and accumulated on FD UP to 31.3.20___"
+      },
+      {
+        "sno": 88,
+        "english": "Verify closing Balance of FD & Interest in Accounts"
+      },
+      {
+        "sno": 89,
+        "english": "Discrepancies found in FD receipt"
+      },
+      {
+        "sno": 90,
+        "english": "Interest not accounted"
+      },
+      {
+        "sno": 91,
+        "english": "Differences found in closing balance of FD"
+      },
+      {
+        "sno": 92,
+        "english": "non-confirmation of fixed deposit"
+      },
+      {
+        "sno": 93,
+        "english": "Non-furnishing of fixed deposit"
+      },
+      {
+        "sno": 94,
+        "english": "Investment in fd violating tncs act & rules,."
+      },
+      {
+        "sno": 95,
+        "english": "Discrepancies in calculation of interest."
+      },
+      {
+        "sno": 96,
+        "english": "Investment made and withdrawal of investment  without board approval"
+      },
+      {
+        "sno": 97,
+        "english": "improper maintenance of investment register"
+      },
+      {
+        "sno": 98,
+        "english": "non furnishing of fixed deposit receipt"
+      }
+    ],
+    "Defects, irregularities and misappropriation found in milk cost payment": [
+      {
+        "sno": 99,
+        "english": "Non recovery of anna welfare fund contibution from members"
+      },
+      {
+        "sno": 100,
+        "english": "Difference noted between purchase and disbursement amount ."
+      },
+      {
+        "sno": 101,
+        "english": "Disbursement made through cash mode."
+      },
+      {
+        "sno": 102,
+        "english": "The  milk bill amount credited to non- member bank  account without obtaining prior permission."
+      }
+    ]
+  },
+  "Admin": {
+    "Defects, irregularities and misappropriation found in milk procurement accounts": [
+      {
+        "sno": 103,
+        "english": "Discrepancies In Purchase And Sale Of Milk"
+      },
+      {
+        "sno": 104,
+        "english": "Non accountability of excess milk as per the Commissioner's order /circular"
+      },
+      {
+        "sno": 105,
+        "english": "There has been no increase in the business profit percentage on purchases during the current year."
+      },
+      {
+        "sno": 106,
+        "english": "milk defecit"
+      },
+      {
+        "sno": 107,
+        "english": "differences in payment made w.r.t price chart"
+      },
+      {
+        "sno": 108,
+        "english": "solids received quantity matches with quality control test result"
+      },
+      {
+        "sno": 109,
+        "english": "discrepancies in milk disbursement register"
+      },
+      {
+        "sno": 110,
+        "english": "difference found in milk arrival and disposal"
+      },
+      {
+        "sno": 111,
+        "english": "solid balance differences"
+      },
+      {
+        "sno": 112,
+        "english": "solid balance differences"
+      },
+      {
+        "sno": 113,
+        "english": "differences between book stock and physical stock"
+      },
+      {
+        "sno": 114,
+        "english": "differences  between purchase and union sales"
+      },
+      {
+        "sno": 115,
+        "english": "Irregularities in milk payment (double payment/high cost payment/bogus payment (without milk purchase)."
+      },
+      {
+        "sno": 116,
+        "english": "Payment for substandard milk."
+      },
+      {
+        "sno": 117,
+        "english": "Variation/difference between the milk procurement quantities with milk amount disbursement quantity."
+      },
+      {
+        "sno": 118,
+        "english": "May point out the difference between the day book and procurement register"
+      }
+    ],
+    "Defects, lapses and irregularities found in local  milk sales account of society.": [
+      {
+        "sno": 119,
+        "english": "Discrepancies in purchase and sale of milk"
+      },
+      {
+        "sno": 120,
+        "english": "Local milk sales/rate exceeding commissioner norms."
+      },
+      {
+        "sno": 121,
+        "english": "Wrong accounting /omission  of sample milk in accounts"
+      }
+    ],
+    "Defects, lapses related to sundry creditors and sundry debtors accounts.": [
+      {
+        "sno": 122,
+        "english": "Registers Not Maintained"
+      },
+      {
+        "sno": 123,
+        "english": "Non-confirmation of balances"
+      },
+      {
+        "sno": 124,
+        "english": "create nsr reserve for unconfirmed balances &  for debtors balances above 3 years"
+      },
+      {
+        "sno": 125,
+        "english": "List of due to and due by items not maintained."
+      },
+      {
+        "sno": 126,
+        "english": "Non-payment of long standing sundry creditors"
+      },
+      {
+        "sno": 127,
+        "english": "Non-recovery of sundry debtors"
+      }
+    ],
+    "Defects, omissions found in accounting entries relating to bank accounts & misappropriation/ fraudulent entries": [
+      {
+        "sno": 128,
+        "english": "omission of interest entry and bank commission entry in day book."
+      },
+      {
+        "sno": 129,
+        "english": "bank account maintained in banks other than cooperative bank without administrative approval"
+      },
+      {
+        "sno": 130,
+        "english": "Excess balance in sb account"
+      },
+      {
+        "sno": 131,
+        "english": "Bank debits & credits omissions in day book."
+      },
+      {
+        "sno": 132,
+        "english": "fraudulent entries in day book which does not  match with bank statement"
+      }
+    ],
+    "Defects/ lapses related to financial statements of the instutions.": [
+      {
+        "sno": 133,
+        "english": "Building Fund has not been invested in the DCCB."
+      },
+      {
+        "sno": 134,
+        "english": "Common Good Fund has not been invested in DCCB"
+      },
+      {
+        "sno": 135,
+        "english": "Cooperative Education Fund has not been invested in DCCB"
+      },
+      {
+        "sno": 136,
+        "english": "Permission from the Deputy Registrar for transactions in non-cooperative bank accounts was not renewed."
+      },
+      {
+        "sno": 137,
+        "english": "Reserve Fund  has not been invested in DCCB"
+      },
+      {
+        "sno": 138,
+        "english": "Cooperative Research and Development Fund   has not been invested in DCCB"
+      },
+      {
+        "sno": 139,
+        "english": "Investments of statutory reserves not made"
+      },
+      {
+        "sno": 140,
+        "english": "Defects related to form-34"
+      },
+      {
+        "sno": 141,
+        "english": "Closing  balance mismatch b/w financial statements & notes on accounts."
+      },
+      {
+        "sno": 142,
+        "english": "Non appropriation of profits, misappropriation of profits."
+      },
+      {
+        "sno": 143,
+        "english": "Wrong calculations for provisions of bonus / adhoc bonus."
+      },
+      {
+        "sno": 144,
+        "english": "Typing errors , years mismatch , ob/cb mismatch"
+      },
+      {
+        "sno": 145,
+        "english": "Non-maintenance of monthly r&c statement"
+      },
+      {
+        "sno": 146,
+        "english": "Non-payment of statutory reserves to district co-operative union"
+      },
+      {
+        "sno": 147,
+        "english": "Non-payment of district union subscriptions"
+      },
+      {
+        "sno": 148,
+        "english": "Fall in net profit / gross profit"
+      },
+      {
+        "sno": 149,
+        "english": "Non-obtaining of share certificate from institutions"
+      }
+    ],
+    "Defects/ rules vioilations related to admission of members, share capital": [
+      {
+        "sno": 150,
+        "english": "Admission of ineligible members in violations to act & rules."
+      },
+      {
+        "sno": 151,
+        "english": "May point out improper maintenance of register"
+      },
+      {
+        "sno": 152,
+        "english": "non - nomination of nominee."
+      },
+      {
+        "sno": 153,
+        "english": "Not converting share suspense into shares"
+      }
+    ]
+  },
+  "Financials": {
+    "Defects/lapses found in maintanance of attendance register": [
+      {
+        "sno": 154,
+        "english": "Non Closure Of Attendance Register On Time"
+      },
+      {
+        "sno": 155,
+        "english": "Discrepancies found in service register related to leave"
+      },
+      {
+        "sno": 156,
+        "english": "Improper maintenance of attendance register and non- scrutiny of attendance register by administrativeofficer."
+      }
+    ],
+    "Defects/lapses irregularities found in the entries of vehicle log books": [
+      {
+        "sno": 157,
+        "english": "Fuel and kilometer consumption exceeding norms and insurance coverage not done, emissions clearance certificate from plb not obtained"
+      },
+      {
+        "sno": 158,
+        "english": "improper maintenance of log book."
+      }
+    ],
+    "Defetcts / lapses related to member dividend, bonus and esteem rebate.": [
+      {
+        "sno": 159,
+        "english": "Payment of  member dividend and bonus exceeding norms, provided in the act & rules"
+      },
+      {
+        "sno": 160,
+        "english": "Wrong calculation of bonus and disbursement of dividend & bonus through cash to members."
+      },
+      {
+        "sno": 161,
+        "english": "Non-payment of dividend, bonus"
+      }
+    ],
+    "Irregular payments, excess payments, short payments, late payments.": [
+      {
+        "sno": 162,
+        "english": "Irregular salary, payments in violation to rules & orders in force."
+      },
+      {
+        "sno": 163,
+        "english": "Non-maintenance of salary register"
+      },
+      {
+        "sno": 164,
+        "english": "Salary disbursed through cash mode."
+      }
+    ],
+    "irregularities, misappropriation and violations found during the process of vouching": [
+      {
+        "sno": 165,
+        "english": "Numerical Errors"
+      },
+      {
+        "sno": 166,
+        "english": "expenses over D.O.P"
+      },
+      {
+        "sno": 167,
+        "english": "purchase violations"
+      },
+      {
+        "sno": 168,
+        "english": "Irregular payments, false receipts, payment without authority."
+      },
+      {
+        "sno": 169,
+        "english": "Expenses made without sanction of administrative authority."
+      }
+    ],
+    "Lapses and defects found in accounting of input services to members.": [
+      {
+        "sno": 170,
+        "english": "non confirmation of fixed deposits details"
+      },
+      {
+        "sno": 171,
+        "english": "Non-maintenance of proper purchase and sales receipt"
+      },
+      {
+        "sno": 172,
+        "english": "Stock deficits."
+      },
+      {
+        "sno": 173,
+        "english": "stock receipts and stock sales omission entry,"
+      },
+      {
+        "sno": 174,
+        "english": "Stock sales remittance not made by way of deduction from milk payment to members ."
+      },
+      {
+        "sno": 175,
+        "english": "Expired stock/damaged stock."
+      }
+    ],
+    "Short  recovery/  short payments  to epf account": [
+      {
+        "sno": 176,
+        "english": "Non-compliance in EPF contributions, incorrect calculation of wages, and violations of EPF withdrawal rules."
+      },
+      {
+        "sno": 177,
+        "english": "Non-payment of epf contribution, non- recovery of pf contribution"
+      },
+      {
+        "sno": 178,
+        "english": "Non-maintenance of epf register / non- maintenance of dcb for the epf account maintained with lic."
+      }
+    ],
+    "Violation of tncs act & rules, by-laws, govt order, cmpdd orders and guidelines.": [
+      {
+        "sno": 179,
+        "english": "Registers not maintained and not updated"
+      },
+      {
+        "sno": 180,
+        "english": "Non-conversion of members' share capital into appropriate shares"
+      },
+      {
+        "sno": 181,
+        "english": "Violation Of By Laws"
+      },
+      {
+        "sno": 182,
+        "english": "violation of act and rules"
+      },
+      {
+        "sno": 183,
+        "english": "Resolution passed in violation of the by-laws, Government Orders, CMPDD orders, and guidelines"
+      },
+      {
+        "sno": 184,
+        "english": "Non Updation Of Bylaws"
+      },
+      {
+        "sno": 185,
+        "english": "Minutes in violation of cooperative society act & rules"
+      },
+      {
+        "sno": 186,
+        "english": "Non-conduct of statutory meetings of board/general body as prescribed in tncs act & rules"
+      },
+      {
+        "sno": 187,
+        "english": "non compliance of the orders, circulars and guidelines of commissioner cmpdd"
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPCS Audit Para Categorization Explorer</title>
+  <meta name="description" content="Interactive 3-level dependent categorization dropdown tool for MPCS audit paragraphs across Departments and Title Headings.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Header & Hero Section -->
+    <header class="header-banner">
+      <div class="brand-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        MPCS Audit Categorization
+      </div>
+      <h1>Paragraph Categorization Tool</h1>
+      <p>Select a Department to filter Title Headings, then choose a Heading to discover the exact English Para Categorization.</p>
+
+      <!-- Stats Overview Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-departments">4</span>
+          <span class="stat-label">Departments</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-headings">27</span>
+          <span class="stat-label">Title Headings</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-paras">187</span>
+          <span class="stat-label">Para Categories</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Search & Control Bar -->
+    <div class="search-card">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="global-search" class="search-input" placeholder="Quick search by keyword or S.No (e.g. 'local sales', 'EPF', 'S.No 12')...">
+      </div>
+      <button id="reset-btn" class="reset-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Quick Search Results Container (Shows when user types in global search) -->
+    <div id="search-results-overlay" class="search-results-overlay">
+      <div class="search-results-header">Matching Categorization Results (<span id="search-count">0</span>)</div>
+      <div id="search-results-list" class="search-results-list"></div>
+    </div>
+
+    <!-- 3-Level Cascading Workflow Grid -->
+    <main class="workflow-grid">
+
+      <!-- Step 1: Department Selection -->
+      <section class="step-card active-step" id="step-1-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">1</div>
+            <h2 class="step-label">Select Department</h2>
+          </div>
+          <span class="step-badge" id="dept-badge">4 Available</span>
+        </div>
+        <div class="select-wrapper">
+          <select id="dept-select" class="custom-select">
+            <option value="">-- Choose Department --</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 2: Title / Heading Name Selection -->
+      <section class="step-card disabled" id="step-2-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">2</div>
+            <h2 class="step-label">Select Title / Heading Name</h2>
+          </div>
+          <span class="step-badge" id="heading-badge">Select Dept First</span>
+        </div>
+        <div class="select-wrapper">
+          <select id="heading-select" class="custom-select" disabled>
+            <option value="">-- Choose Title / Heading --</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 3: Categorization of Para (English) Selection -->
+      <section class="step-card disabled" id="step-3-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">3</div>
+            <h2 class="step-label">Select Categorization of Para (English)</h2>
+          </div>
+          <span class="step-badge" id="para-badge">Select Heading First</span>
+        </div>
+        <div class="select-wrapper">
+          <select id="para-select" class="custom-select" disabled>
+            <option value="">-- Choose Para Categorization --</option>
+          </select>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Result Showcase Card -->
+    <article id="result-card" class="result-card">
+      <div class="result-header">
+        <div class="result-title-group">
+          <div class="result-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="result-heading-text">Selected Categorization Details</div>
+        </div>
+      </div>
+
+      <div class="badges-row">
+        <span class="badge badge-sno" id="res-sno">S.No #</span>
+        <span class="badge badge-dept" id="res-dept">Department</span>
+        <span class="badge badge-heading" id="res-heading">Title Heading</span>
+      </div>
+
+      <div class="result-content-box">
+        <p class="result-english-text" id="res-english">Selected English text will appear here...</p>
+      </div>
+
+      <div class="action-buttons">
+        <button id="copy-btn" class="copy-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy Text
+        </button>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Load Data and Main Script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
