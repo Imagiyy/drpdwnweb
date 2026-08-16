@@ -1,5 +1,5 @@
 // ==========================================================================
-// MPCS Categorization Explorer - Cascading Logic & Controller
+// Jinna MPCS Audit Para & Slip Explorer - 5-Step Cascading Controller
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,22 +12,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // DOM Elements
   const deptSelect = document.getElementById('dept-select');
-  const headingSelect = document.getElementById('heading-select');
-  const paraSelect = document.getElementById('para-select');
+  const headingEnSelect = document.getElementById('heading-en-select');
+  const headingTaSelect = document.getElementById('heading-ta-select');
+  const itemSelect = document.getElementById('item-select');
 
   const step1Card = document.getElementById('step-1-card');
   const step2Card = document.getElementById('step-2-card');
   const step3Card = document.getElementById('step-3-card');
+  const step4Card = document.getElementById('step-4-card');
+  const step5Card = document.getElementById('step-5-card');
 
   const deptBadge = document.getElementById('dept-badge');
-  const headingBadge = document.getElementById('heading-badge');
-  const paraBadge = document.getElementById('para-badge');
+  const headingEnBadge = document.getElementById('heading-en-badge');
+  const headingTaBadge = document.getElementById('heading-ta-badge');
+  const itemBadge = document.getElementById('item-badge');
+
+  const typeButtons = document.querySelectorAll('.type-btn');
 
   const resultCard = document.getElementById('result-card');
   const resSno = document.getElementById('res-sno');
   const resDept = document.getElementById('res-dept');
-  const resHeading = document.getElementById('res-heading');
-  const resEnglish = document.getElementById('res-english');
+  const resHeadingEn = document.getElementById('res-heading-en');
+  const resHeadingTa = document.getElementById('res-heading-ta');
+  const resContent = document.getElementById('res-content');
+  const tabPara = document.getElementById('tab-para');
+  const tabSlip = document.getElementById('tab-slip');
   const copyBtn = document.getElementById('copy-btn');
 
   const resetBtn = document.getElementById('reset-btn');
@@ -36,22 +45,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchResultsList = document.getElementById('search-results-list');
   const searchCount = document.getElementById('search-count');
 
-  // Stats Counters
   const statDepartments = document.getElementById('stat-departments');
   const statHeadings = document.getElementById('stat-headings');
   const statParas = document.getElementById('stat-paras');
 
-  // Initialize Stats & Unique Lists
+  // Application State
+  let activeContentType = 'para'; // 'para', 'slip', 'both'
+  let currentActiveTab = 'para';  // 'para', 'slip'
+  let activeSelectedItem = null;
+
+  // Initialize Stats & Unique Departments
   const departments = [...new Set(MPCS_DATA.map(item => item.department))];
-  const headingsAll = [...new Set(MPCS_DATA.map(item => item.heading))];
 
   statDepartments.textContent = departments.length;
-  statHeadings.textContent = headingsAll.length;
+  statHeadings.textContent = MPCS_DATA.length;
   statParas.textContent = MPCS_DATA.length;
 
   deptBadge.textContent = `${departments.length} Available`;
 
-  // Populate Level 1: Departments
+  // Populate Step 1: Departments
   departments.forEach(dept => {
     const count = MPCS_DATA.filter(item => item.department === dept).length;
     const option = document.createElement('option');
@@ -60,127 +72,238 @@ document.addEventListener('DOMContentLoaded', () => {
     deptSelect.appendChild(option);
   });
 
-  // Level 1 (Department) Change Event
+  // Step 1: Department Change Event
   deptSelect.addEventListener('change', (e) => {
     const selectedDept = e.target.value;
 
-    // Reset Level 2 & Level 3
-    headingSelect.innerHTML = '<option value="">-- Choose Title / Heading --</option>';
-    headingSelect.disabled = true;
-
-    paraSelect.innerHTML = '<option value="">-- Choose Para Categorization --</option>';
-    paraSelect.disabled = true;
-
+    resetStepsFrom(2);
     hideResultCard();
 
-    if (!selectedDept) {
-      step2Card.classList.add('disabled');
-      step2Card.classList.remove('active-step');
-      step3Card.classList.add('disabled');
-      step3Card.classList.remove('active-step');
-      headingBadge.textContent = 'Select Dept First';
-      paraBadge.textContent = 'Select Heading First';
-      return;
-    }
+    if (!selectedDept) return;
 
-    // Populate Level 2 (Headings for selected Department)
-    const availableHeadings = [...new Set(
-      MPCS_DATA
-        .filter(item => item.department === selectedDept)
-        .map(item => item.heading)
-    )];
+    // Filter available items for selected Department
+    const deptItems = MPCS_DATA.filter(item => item.department === selectedDept);
 
-    availableHeadings.forEach(heading => {
-      const hCount = MPCS_DATA.filter(item => item.department === selectedDept && item.heading === heading).length;
-      const option = document.createElement('option');
-      option.value = heading;
-      option.textContent = `${heading} (${hCount} Paras)`;
-      headingSelect.appendChild(option);
-    });
-
-    // Update UI step states
-    headingSelect.disabled = false;
-    step2Card.classList.remove('disabled');
-    step2Card.classList.add('active-step');
-    step3Card.classList.add('disabled');
-    step3Card.classList.remove('active-step');
-
-    headingBadge.textContent = `${availableHeadings.length} Headings Available`;
-    paraBadge.textContent = 'Select Heading First';
-  });
-
-  // Level 2 (Title Heading) Change Event
-  headingSelect.addEventListener('change', (e) => {
-    const selectedDept = deptSelect.value;
-    const selectedHeading = e.target.value;
-
-    // Reset Level 3
-    paraSelect.innerHTML = '<option value="">-- Choose Para Categorization --</option>';
-    paraSelect.disabled = true;
-
-    hideResultCard();
-
-    if (!selectedHeading) {
-      step3Card.classList.add('disabled');
-      step3Card.classList.remove('active-step');
-      paraBadge.textContent = 'Select Heading First';
-      return;
-    }
-
-    // Populate Level 3 (Paras for selected Dept & Heading)
-    const availableParas = MPCS_DATA.filter(
-      item => item.department === selectedDept && item.heading === selectedHeading
-    );
-
-    availableParas.forEach(item => {
+    // Populate Step 2 (Heading English)
+    deptItems.forEach(item => {
       const option = document.createElement('option');
       option.value = item.sno;
-      option.textContent = `[S.No ${item.sno}] ${item.english}`;
-      paraSelect.appendChild(option);
+      option.textContent = `[S.No ${item.sno}] ${item.heading_en}`;
+      headingEnSelect.appendChild(option);
     });
 
-    // Update UI step states
-    paraSelect.disabled = false;
-    step3Card.classList.remove('disabled');
-    step3Card.classList.add('active-step');
+    // Populate Step 3 (Heading Tamil)
+    deptItems.forEach(item => {
+      const option = document.createElement('option');
+      option.value = item.sno;
+      option.textContent = `[S.No ${item.sno}] ${item.heading_ta}`;
+      headingTaSelect.appendChild(option);
+    });
 
-    paraBadge.textContent = `${availableParas.length} Categorizations Available`;
+    // Enable Step 2 & Step 3
+    headingEnSelect.disabled = false;
+    headingTaSelect.disabled = false;
+    step2Card.classList.remove('disabled');
+    step2Card.classList.add('active-step');
+    step3Card.classList.remove('disabled');
+
+    headingEnBadge.textContent = `${deptItems.length} Headings Available`;
+    headingTaBadge.textContent = `${deptItems.length} Headings Available`;
   });
 
-  // Level 3 (Para Categorization) Change Event
-  paraSelect.addEventListener('change', (e) => {
-    const selectedSno = parseInt(e.target.value, 10);
-    if (!selectedSno) {
+  // Step 2: Heading in English Change Event
+  headingEnSelect.addEventListener('change', (e) => {
+    const snoVal = parseInt(e.target.value, 10);
+    if (!snoVal) {
+      resetStepsFrom(3);
       hideResultCard();
       return;
     }
 
-    const selectedItem = MPCS_DATA.find(item => item.sno === selectedSno);
-    if (selectedItem) {
-      displayResult(selectedItem);
+    // Sync Step 3 (Heading Tamil)
+    headingTaSelect.value = snoVal;
+
+    // Enable Step 4 & Step 5
+    enableStep4And5(snoVal);
+  });
+
+  // Step 3: Heading in Tamil Change Event
+  headingTaSelect.addEventListener('change', (e) => {
+    const snoVal = parseInt(e.target.value, 10);
+    if (!snoVal) {
+      resetStepsFrom(3);
+      hideResultCard();
+      return;
+    }
+
+    // Sync Step 2 (Heading English)
+    headingEnSelect.value = snoVal;
+
+    // Enable Step 4 & Step 5
+    enableStep4And5(snoVal);
+  });
+
+  // Enable Step 4 & Step 5 with items
+  function enableStep4And5(selectedSno) {
+    const selectedDept = deptSelect.value;
+    const deptItems = MPCS_DATA.filter(item => item.department === selectedDept);
+
+    itemSelect.innerHTML = '<option value="">-- Choose Audit Item --</option>';
+    deptItems.forEach(item => {
+      const option = document.createElement('option');
+      option.value = item.sno;
+      option.textContent = `[S.No ${item.sno}] ${item.heading_en}`;
+      if (item.sno === selectedSno) {
+        option.selected = true;
+      }
+      itemSelect.appendChild(option);
+    });
+
+    itemSelect.disabled = false;
+
+    step4Card.classList.remove('disabled');
+    step4Card.classList.add('active-step');
+
+    step5Card.classList.remove('disabled');
+    step5Card.classList.add('active-step');
+
+    itemBadge.textContent = `${deptItems.length} Items Available`;
+
+    // Trigger Item Display
+    const foundItem = MPCS_DATA.find(item => item.sno === selectedSno);
+    if (foundItem) {
+      activeSelectedItem = foundItem;
+      displayResult(foundItem);
+    }
+  }
+
+  // Step 4: Content Type Toggle Buttons
+  typeButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeContentType = btn.dataset.type;
+
+      if (activeContentType === 'slip') {
+        currentActiveTab = 'slip';
+      } else if (activeContentType === 'para') {
+        currentActiveTab = 'para';
+      }
+
+      if (activeSelectedItem) {
+        displayResult(activeSelectedItem);
+      }
+    });
+  });
+
+  // Step 5: Item Select Change Event
+  itemSelect.addEventListener('change', (e) => {
+    const snoVal = parseInt(e.target.value, 10);
+    if (!snoVal) {
+      hideResultCard();
+      return;
+    }
+
+    headingEnSelect.value = snoVal;
+    headingTaSelect.value = snoVal;
+
+    const foundItem = MPCS_DATA.find(item => item.sno === snoVal);
+    if (foundItem) {
+      activeSelectedItem = foundItem;
+      displayResult(foundItem);
     }
   });
 
-  // Display Result Showcase Card
+  // Tabs inside Result Card
+  tabPara.addEventListener('click', () => {
+    currentActiveTab = 'para';
+    tabPara.classList.add('active');
+    tabSlip.classList.remove('active');
+    updateResultText();
+  });
+
+  tabSlip.addEventListener('click', () => {
+    currentActiveTab = 'slip';
+    tabSlip.classList.add('active');
+    tabPara.classList.remove('active');
+    updateResultText();
+  });
+
+  // Display Result Card
   function displayResult(item) {
     resSno.textContent = `S.No ${item.sno}`;
     resDept.textContent = item.department;
-    resHeading.textContent = item.heading;
-    resEnglish.textContent = item.english;
+    resHeadingEn.textContent = item.heading_en;
+    resHeadingTa.textContent = item.heading_ta;
+
+    if (activeContentType === 'both') {
+      tabPara.classList.remove('active');
+      tabSlip.classList.remove('active');
+      resContent.textContent = `=== 1. AUDIT PARA (தணிக்கைப் பத்தி) ===\n${item.para}\n\n=== 2. AUDIT SLIP (தணிக்கைக் குறிப்பு) ===\n${item.slip}`;
+    } else {
+      if (currentActiveTab === 'slip') {
+        tabSlip.classList.add('active');
+        tabPara.classList.remove('active');
+      } else {
+        tabPara.classList.add('active');
+        tabSlip.classList.remove('active');
+      }
+      updateResultText();
+    }
 
     resultCard.classList.add('active');
     resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  function updateResultText() {
+    if (!activeSelectedItem) return;
+    if (currentActiveTab === 'slip') {
+      resContent.textContent = activeSelectedItem.slip || 'No Slip description available.';
+    } else {
+      resContent.textContent = activeSelectedItem.para || 'No Para description available.';
+    }
+  }
+
   function hideResultCard() {
     resultCard.classList.remove('active');
+    activeSelectedItem = null;
+  }
+
+  function resetStepsFrom(stepNum) {
+    if (stepNum <= 2) {
+      headingEnSelect.innerHTML = '<option value="">-- Choose English Heading --</option>';
+      headingEnSelect.disabled = true;
+      step2Card.classList.add('disabled');
+      step2Card.classList.remove('active-step');
+      headingEnBadge.textContent = 'Select Dept First';
+    }
+    if (stepNum <= 3) {
+      headingTaSelect.innerHTML = '<option value="">-- Choose Tamil Heading --</option>';
+      headingTaSelect.disabled = true;
+      step3Card.classList.add('disabled');
+      step3Card.classList.remove('active-step');
+      headingTaBadge.textContent = 'Select Dept First';
+    }
+    if (stepNum <= 4) {
+      step4Card.classList.add('disabled');
+      step4Card.classList.remove('active-step');
+    }
+    if (stepNum <= 5) {
+      itemSelect.innerHTML = '<option value="">-- Choose Audit Item --</option>';
+      itemSelect.disabled = true;
+      step5Card.classList.add('disabled');
+      step5Card.classList.remove('active-step');
+      itemBadge.textContent = 'Select Previous Steps First';
+    }
   }
 
   // Copy to Clipboard
   copyBtn.addEventListener('click', () => {
-    const textToCopy = `S.No ${resSno.textContent.replace('S.No ', '')}\nDepartment: ${resDept.textContent}\nTitle Heading: ${resHeading.textContent}\nCategorization: ${resEnglish.textContent}`;
-    
-    navigator.clipboard.writeText(textToCopy).then(() => {
+    if (!activeSelectedItem) return;
+
+    const formattedText = `S.No ${activeSelectedItem.sno} | Department: ${activeSelectedItem.department}\nEnglish Heading: ${activeSelectedItem.heading_en}\nTamil Heading: ${activeSelectedItem.heading_ta}\n\nCONTENT:\n${resContent.textContent}`;
+
+    navigator.clipboard.writeText(formattedText).then(() => {
       copyBtn.classList.add('copied');
       copyBtn.innerHTML = `
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -201,7 +324,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reset Button
   resetBtn.addEventListener('click', () => {
     deptSelect.value = '';
-    deptSelect.dispatchEvent(new Event('change'));
+    resetStepsFrom(2);
+    hideResultCard();
     globalSearch.value = '';
     searchResultsOverlay.classList.remove('active');
   });
@@ -209,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Global Keyword Search Handler
   globalSearch.addEventListener('input', (e) => {
     const query = e.target.value.trim().toLowerCase();
-    
+
     if (query.length < 2) {
       searchResultsOverlay.classList.remove('active');
       searchResultsList.innerHTML = '';
@@ -219,16 +343,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const matches = MPCS_DATA.filter(item => {
       const matchSno = `s.no ${item.sno}`.includes(query) || `${item.sno}` === query;
       const matchDept = item.department.toLowerCase().includes(query);
-      const matchHeading = item.heading.toLowerCase().includes(query);
-      const matchText = item.english.toLowerCase().includes(query);
-      return matchSno || matchDept || matchHeading || matchText;
+      const matchHeadingEn = item.heading_en.toLowerCase().includes(query);
+      const matchHeadingTa = item.heading_ta.toLowerCase().includes(query);
+      const matchSlip = item.slip.toLowerCase().includes(query);
+      const matchPara = item.para.toLowerCase().includes(query);
+      return matchSno || matchDept || matchHeadingEn || matchHeadingTa || matchSlip || matchPara;
     });
 
     searchCount.textContent = matches.length;
     searchResultsList.innerHTML = '';
 
     if (matches.length === 0) {
-      searchResultsList.innerHTML = '<div style="padding: 1rem; color: #94a3b8; text-align: center;">No matching categorizations found.</div>';
+      searchResultsList.innerHTML = '<div style="padding: 1rem; color: #94a3b8; text-align: center;">No matching audit paras found.</div>';
     } else {
       matches.slice(0, 30).forEach(item => {
         const itemEl = document.createElement('div');
@@ -238,21 +364,19 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="badge badge-sno">S.No ${item.sno}</span>
             <span class="badge badge-dept">${item.department}</span>
           </div>
-          <div class="item-text"><strong>${item.heading}</strong>: ${item.english}</div>
+          <div class="item-text">
+            <strong>${item.heading_en}</strong><br>
+            <span style="font-family: 'Mukta Malar', sans-serif; color: #cbd5e1;">${item.heading_ta}</span>
+          </div>
         `;
 
         itemEl.addEventListener('click', () => {
-          // Auto-select in cascading dropdowns
           deptSelect.value = item.department;
           deptSelect.dispatchEvent(new Event('change'));
 
-          headingSelect.value = item.heading;
-          headingSelect.dispatchEvent(new Event('change'));
+          headingEnSelect.value = item.sno;
+          headingEnSelect.dispatchEvent(new Event('change'));
 
-          paraSelect.value = item.sno;
-          paraSelect.dispatchEvent(new Event('change'));
-
-          // Hide search overlay
           searchResultsOverlay.classList.remove('active');
           globalSearch.value = '';
         });

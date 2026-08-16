@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MPCS Audit Para Categorization Explorer</title>
-  <meta name="description" content="Interactive 3-level dependent categorization dropdown tool for MPCS audit paragraphs across Departments and Title Headings.">
+  <title>Jinna MPCS Audit Para & Slip Explorer</title>
+  <meta name="description" content="Interactive 5-level dependent selection tool for Jinna MPCS audit paragraphs and audit slips across Departments and Headings.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,25 +14,25 @@
     <!-- Header & Hero Section -->
     <header class="header-banner">
       <div class="brand-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-        MPCS Audit Categorization
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        Jinna MPCS Audit Slips & Paras
       </div>
-      <h1>Paragraph Categorization Tool</h1>
-      <p>Select a Department to filter Title Headings, then choose a Heading to discover the exact English Para Categorization.</p>
+      <h1>Audit Paragraph & Slip Explorer</h1>
+      <p>Select Department, English Heading, and Tamil Heading through 5 interactive steps to retrieve specific Audit Paras (தணிக்கைப் பத்தி) and Audit Slips (தணிக்கைக் குறிப்பு).</p>
 
       <!-- Stats Overview Bar -->
       <div class="stats-bar">
         <div class="stat-item">
-          <span class="stat-num" id="stat-departments">4</span>
+          <span class="stat-num" id="stat-departments">8</span>
           <span class="stat-label">Departments</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num" id="stat-headings">27</span>
-          <span class="stat-label">Title Headings</span>
+          <span class="stat-num" id="stat-headings">69</span>
+          <span class="stat-label">Audit Headings</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num" id="stat-paras">187</span>
-          <span class="stat-label">Para Categories</span>
+          <span class="stat-num" id="stat-paras">69</span>
+          <span class="stat-label">Audit Paras & Slips</span>
         </div>
       </div>
     </header>
@@ -41,7 +41,7 @@
     <div class="search-card">
       <div class="search-input-wrapper">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="global-search" class="search-input" placeholder="Quick search by keyword or S.No (e.g. 'local sales', 'EPF', 'S.No 12')...">
+        <input type="text" id="global-search" class="search-input" placeholder="Quick search by keyword, S.No, or Tamil text (e.g. 'EPF', 'Form 34', 'S.No 5')...">
       </div>
       <button id="reset-btn" class="reset-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
@@ -49,13 +49,13 @@
       </button>
     </div>
 
-    <!-- Quick Search Results Container (Shows when user types in global search) -->
+    <!-- Quick Search Results Overlay -->
     <div id="search-results-overlay" class="search-results-overlay">
-      <div class="search-results-header">Matching Categorization Results (<span id="search-count">0</span>)</div>
+      <div class="search-results-header">Matching Audit Results (<span id="search-count">0</span>)</div>
       <div id="search-results-list" class="search-results-list"></div>
     </div>
 
-    <!-- 3-Level Cascading Workflow Grid -->
+    <!-- 5-Step Cascading Workflow Grid -->
     <main class="workflow-grid">
 
       <!-- Step 1: Department Selection -->
@@ -63,45 +63,77 @@
         <div class="step-header">
           <div class="step-title-group">
             <div class="step-number">1</div>
-            <h2 class="step-label">Select Department</h2>
+            <h2 class="step-label">Select Department / Section</h2>
           </div>
-          <span class="step-badge" id="dept-badge">4 Available</span>
+          <span class="step-badge" id="dept-badge">8 Available</span>
         </div>
         <div class="select-wrapper">
           <select id="dept-select" class="custom-select">
-            <option value="">-- Choose Department --</option>
+            <option value="">-- Choose Department / Section --</option>
           </select>
         </div>
       </section>
 
-      <!-- Step 2: Title / Heading Name Selection -->
+      <!-- Step 2: Heading in English Selection -->
       <section class="step-card disabled" id="step-2-card">
         <div class="step-header">
           <div class="step-title-group">
             <div class="step-number">2</div>
-            <h2 class="step-label">Select Title / Heading Name</h2>
+            <h2 class="step-label">Select Heading in English</h2>
           </div>
-          <span class="step-badge" id="heading-badge">Select Dept First</span>
+          <span class="step-badge" id="heading-en-badge">Select Dept First</span>
         </div>
         <div class="select-wrapper">
-          <select id="heading-select" class="custom-select" disabled>
-            <option value="">-- Choose Title / Heading --</option>
+          <select id="heading-en-select" class="custom-select" disabled>
+            <option value="">-- Choose English Heading --</option>
           </select>
         </div>
       </section>
 
-      <!-- Step 3: Categorization of Para (English) Selection -->
+      <!-- Step 3: Heading in Tamil Selection -->
       <section class="step-card disabled" id="step-3-card">
         <div class="step-header">
           <div class="step-title-group">
             <div class="step-number">3</div>
-            <h2 class="step-label">Select Categorization of Para (English)</h2>
+            <h2 class="step-label">Select Heading in Tamil</h2>
           </div>
-          <span class="step-badge" id="para-badge">Select Heading First</span>
+          <span class="step-badge" id="heading-ta-badge">Select English Heading First</span>
         </div>
         <div class="select-wrapper">
-          <select id="para-select" class="custom-select" disabled>
-            <option value="">-- Choose Para Categorization --</option>
+          <select id="heading-ta-select" class="custom-select" disabled>
+            <option value="">-- Choose Tamil Heading --</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Step 4: Content Type Selection (Audit Para vs Audit Slip) -->
+      <section class="step-card disabled" id="step-4-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">4</div>
+            <h2 class="step-label">Select Content Type</h2>
+          </div>
+          <span class="step-badge">Format</span>
+        </div>
+        <div class="content-type-toggle">
+          <button class="type-btn active" data-type="para">Audit Para (தணிக்கைப் பத்தி)</button>
+          <button class="type-btn" data-type="slip">Audit Slip (தணிக்கைக் குறிப்பு)</button>
+          <button class="type-btn" data-type="both">Show Both</button>
+        </div>
+      </section>
+
+      <!-- Step 5: Para Selection & Details Showcase -->
+      <section class="step-card disabled" id="step-5-card">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-number">5</div>
+            <h2 class="step-label">Select Audit Para / S.No Item</h2>
+          </div>
+          <span class="step-badge" id="item-badge">Select Previous Steps First</span>
+        </div>
+        <div class="select-wrapper">
+          <select id="item-select" class="custom-select" disabled>
+            <option value="">-- Choose Audit Item --</option>
           </select>
         </div>
       </section>
@@ -115,19 +147,32 @@
           <div class="result-icon-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
-          <div class="result-heading-text">Selected Categorization Details</div>
+          <div class="result-heading-text">Selected Audit Details</div>
         </div>
       </div>
 
       <div class="badges-row">
         <span class="badge badge-sno" id="res-sno">S.No #</span>
         <span class="badge badge-dept" id="res-dept">Department</span>
-        <span class="badge badge-heading" id="res-heading">Title Heading</span>
       </div>
 
-      <div class="result-content-box">
-        <p class="result-english-text" id="res-english">Selected English text will appear here...</p>
+      <div class="headings-display">
+        <div class="heading-row">
+          <div class="heading-label">English Heading</div>
+          <div class="heading-val-en" id="res-heading-en">-</div>
+        </div>
+        <div class="heading-row">
+          <div class="heading-label">Tamil Heading (தலைப்பு)</div>
+          <div class="heading-val-ta" id="res-heading-ta">-</div>
+        </div>
       </div>
+
+      <div class="res-tabs-bar">
+        <button class="res-tab active" id="tab-para">Audit Para (தணிக்கைப் பத்தி)</button>
+        <button class="res-tab" id="tab-slip">Audit Slip (தணிக்கைக் குறிப்பு)</button>
+      </div>
+
+      <div class="result-box" id="res-content">Selected content will appear here...</div>
 
       <div class="action-buttons">
         <button id="copy-btn" class="copy-btn">
@@ -139,7 +184,7 @@
 
   </div>
 
-  <!-- Load Data and Main Script -->
+  <!-- Load Data and Main Controller -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
