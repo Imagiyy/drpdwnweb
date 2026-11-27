@@ -74,3 +74,4 @@ drpdwnweb/
 
 - **Live App:** [drpdwnweb.vercel.app](https://drpdwnweb.vercel.app)
 - **Issues & Updates:** [GitHub Issues](https://github.com/Imagiyy/drpdwnweb/issues)
+- **Direct Contact:** [zuwiabrar@gmail.com](mailto:zuwiabrar@gmail.com)
