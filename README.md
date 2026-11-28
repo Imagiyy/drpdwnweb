@@ -22,8 +22,8 @@ flowchart LR
 Open the live deployment at [**drpdwnweb.vercel.app**](https://drpdwnweb.vercel.app) or run locally with any static HTTP server:
 
 ```bash
-git clone https://github.com/Imagiyy/drpdwnweb.git
-cd drpdwnweb
+git clone https://github.com/Imagiyy/mpcs-cooperative-audit-viewer.git
+cd mpcs-cooperative-audit-viewer
 python3 -m http.server 8000
 # Open http://localhost:8000 in your browser
 ```
@@ -55,7 +55,7 @@ Powered by bundled structured datasets (`data.json`, `data.js`, `hierarchy.json`
 <summary>📂 Repository files</summary>
 
 ```text
-drpdwnweb/
+mpcs-cooperative-audit-viewer/
 ├── index.html                  # Semantic UI shell, stats bar, search overlay & 5-step grid
 ├── app.js                      # Cascading dropdown controller, global search & clipboard helper
 ├── styles.css                  # Responsive dashboard layout & Tamil typography styling
@@ -73,5 +73,5 @@ drpdwnweb/
 **All Rights Reserved © 2026 [Imagiyy](https://github.com/Imagiyy).**
 
 - **Live App:** [drpdwnweb.vercel.app](https://drpdwnweb.vercel.app)
-- **Issues & Updates:** [GitHub Issues](https://github.com/Imagiyy/drpdwnweb/issues)
+- **Issues & Updates:** [GitHub Issues](https://github.com/Imagiyy/mpcs-cooperative-audit-viewer/issues)
 - **Direct Contact:** [zuwiabrar@gmail.com](mailto:zuwiabrar@gmail.com)
